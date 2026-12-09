@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023819-3A2F-LiangSaganOrderedPinnacleMiddleOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$ and every attainable ordered pinnacle word $\\sigma$, is the middle order restricted to $\\operatorname{Pin}_n(\\sigma)$ a distributive lattice?",
+          "title": "Liang–Sagan Question 8.6(a) on the middle order of ordered pinnacle fibres",
+          "value": "The middle order on all of S_n is a product of chains. This question asks whether fixing the peak values and their order retains a distributive lattice that could be used to study the sizes of the resulting classes."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$ 和每个可实现的有序峰值词 $\\sigma$，中间序限制到 $\\operatorname{Pin}_n(\\sigma)$ 后是否构成分配格？",
+          "title": "Liang 与 Sagan 问题 8.6(a) 中有序峰值纤维的中间序",
+          "value": "全体排列的中间序同构于链的直积。本题考察固定峰值及其先后顺序之后，诱导序是否仍为分配格，从而为研究各纤维的大小提供格结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinting Liang",
+          "Bruce E. Sagan"
+        ],
+        "locator": "§8.2, Question 8.6(a), printed and PDF p. 35",
+        "path": "README.md",
+        "prior_credit": "Liang and Sagan pose the question in §8.2 and cite Bouvel, Ferrari and Tenner for the middle order and Rusu and Tenner for ordered pinnacle words. TrureTuring gives a refutation on an attainable fibre with pinnacle word (n−2,n) for every n ≥ 6. Its fixed Lean declaration no_common_upper_bound gives two permutations with no common upper bound in that fibre.",
+        "revision": "2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
+        "sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695"
+      },
+      "state": "preparing",
+      "target_digest": "18dab21526d6d02a800a96bbe80878f71cd7ceaadccd0fabdbef15a8467902cd"
+    }
+  }
 }
