@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A pinnacle of a permutation $\\pi\\in S_n$ is the value $\\pi_i$ at an internal position with $\\pi_{i-1}<\\pi_i>\\pi_{i+1}$.",
+      "id": "peaks",
+      "lean_fragment": "∃ l r : Fin n, l.val + 1 = j.val ∧ j.val + 1 = r.val ∧ p l < p j ∧ p r < p j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordered pinnacle word lists these values from left to right. The fibre $\\operatorname{Pin}_n(\\sigma)$ consists of the permutations with word $\\sigma$.",
+      "id": "ordered-fibre",
+      "lean_fragment": "{p : Equiv.Perm (Fin n) // orderedPinnacleWord p = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each value $v\\in[n]$, let $\\iota_v(\\pi)$ count values smaller than $v$ to its right in $\\pi$.",
+      "id": "inversion-count",
+      "lean_fragment": "(Finset.univ.filter fun w => w < v ∧ p.symm v < p.symm w).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The middle order is $\\pi\\preceq\\tau$ if $\\iota_v(\\pi)\\leq\\iota_v(\\tau)$ for every $v$.",
+      "id": "middle-order",
+      "lean_fragment": "∀ v, inversionTopCount p v ≤ inversionTopCount q v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Attainability means this fibre is nonempty, and the empty word is allowed.",
+      "id": "attainability",
+      "lean_fragment": "Nonempty (orderedPinnacleFibre n σ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$ and every attainable ordered pinnacle word $\\sigma$, is the middle order restricted to $\\operatorname{Pin}_n(\\sigma)$ a distributive lattice?",
+      "id": "lattice",
+      "lean_fragment": "∃ L : DistribLattice (orderedPinnacleFibre n σ),\n      ∀ x y : orderedPinnacleFibre n σ, L.le x y ↔ pinnacleMiddleLe x.1 y.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
+  "reading": {
+    "en": {
+      "contribution": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "credit": "Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "motivation": "The full middle order is a product of chains. The question asks whether fixing an ordered list of peak values preserves a distributive lattice.",
+      "statement": "For every nonnegative integer $n$ and every attainable ordered pinnacle word $\\sigma$, is the middle order restricted to $\\operatorname{Pin}_n(\\sigma)$ a distributive lattice?",
+      "title": "Liang–Sagan Question 8.6(a) on the middle order of ordered pinnacle fibres"
+    },
+    "zh": {
+      "contribution": "对每个可实现的有序峰值词，询问对应非空纤维能否在逐值比较逆序计数的诱导序下构成分配格。",
+      "credit": "Jinting Liang 与 Bruce E. Sagan 在 arXiv:2408.02782v1（2024）第 33 页提出问题 8.7(a)，固定来源 v2 在第 35 页将其编号为 8.6(a)。本文的中间序由 Bouvel、Ferrari 与 Tenner 定义。有序峰值见 Rusu 与 Tenner 的研究。后续的 TrureTuring 形式化给出了反例族。",
+      "motivation": "全体排列的中间序同构于链的直积。本题考察固定峰值及其先后顺序后，诱导序是否仍构成分配格。",
+      "statement": "对每个非负整数 $n$ 和每个可实现的有序峰值词 $\\sigma$，中间序限制到 $\\operatorname{Pin}_n(\\sigma)$ 后是否构成分配格？",
+      "title": "Liang 与 Sagan 问题 8.6(a) 中有序峰值纤维的中间序"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023819-3A2F-LiangSaganOrderedPinnacleMiddleOrder",
+  "review_scope": {
+    "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+    "correspondence": {
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "correspondence": "The position and value labels in Fin n are shifted by one relative to [n]. The source fibre and the Lean subtype agree under this relabeling. The target equates the entire lattice order to the induced middle order.",
+      "definitions": "Use one-line permutations, their internal strict peak values in increasing position order, and the number of smaller values to the right of each value.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "reviewer": "site-review-54rRtvurQNwOdDEoRBhB4h67wWb6m4unceZy78mc9w0",
+      "scope": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres.",
+      "source_statement": "Liang and Sagan, arXiv:2408.02782v2, §8.2, Question 8.6(a), p. 35. https://arxiv.org/pdf/2408.02782v2#page=35"
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+    "domains": "All nonnegative n, all permutations of Fin n, and every attainable ordered pinnacle word consisting of values of Fin n.",
+    "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+    "preparer": "site-publication-2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
+    "reviewer": "site-review-54rRtvurQNwOdDEoRBhB4h67wWb6m4unceZy78mc9w0",
+    "source_sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695",
+    "target_digest": "18dab21526d6d02a800a96bbe80878f71cd7ceaadccd0fabdbef15a8467902cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinting Liang",
+      "Bruce E. Sagan"
+    ],
+    "locator": "§8.2, Question 8.6(a), printed and PDF p. 35",
+    "path": "README.md",
+    "prior_credit": "Liang and Sagan pose the question in §8.2 and cite Bouvel, Ferrari and Tenner for the middle order and Rusu and Tenner for ordered pinnacle words. TrureTuring gives a refutation on an attainable fibre with pinnacle word (n−2,n) for every n ≥ 6. Its fixed Lean declaration no_common_upper_bound gives two permutations with no common upper bound in that fibre.",
+    "revision": "2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
+    "sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695"
+  },
+  "source_digest": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695",
+  "sources": {
+    "README.md": {
+      "sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Card\nimport Mathlib.Order.Lattice\n\n/-- A peak has two adjacent positions, both with strictly smaller values. -/\ndef orderedPinnaclePeak {n : ℕ} (p : Equiv.Perm (Fin n)) (j : Fin n) : Prop :=\n  ∃ l r : Fin n, l.val + 1 = j.val ∧ j.val + 1 = r.val ∧ p l < p j ∧ p r < p j\n\n/-- Read the peak values from left to right. The value `v` represents `v.val + 1`. -/\nnoncomputable def orderedPinnacleWord {n : ℕ} (p : Equiv.Perm (Fin n)) : List (Fin n) := by\n  classical\n  exact ((List.finRange n).filter fun j => decide (orderedPinnaclePeak p j)).map p\n\n/-- Count the smaller values to the right of a specified value. -/\nnoncomputable def inversionTopCount {n : ℕ} (p : Equiv.Perm (Fin n)) (v : Fin n) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun w => w < v ∧ p.symm v < p.symm w).card\n\ndef pinnacleMiddleLe {n : ℕ} (p q : Equiv.Perm (Fin n)) : Prop :=\n  ∀ v, inversionTopCount p v ≤ inversionTopCount q v\n\ndef orderedPinnacleFibre (n : ℕ) (σ : List (Fin n)) :=\n  {p : Equiv.Perm (Fin n) // orderedPinnacleWord p = σ}\n\n/-- Liang–Sagan, Question 8.6(a), on attainable ordered pinnacle words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (σ : List (Fin n)), Nonempty (orderedPinnacleFibre n σ) →\n    ∃ L : DistribLattice (orderedPinnacleFibre n σ),\n      ∀ x y : orderedPinnacleFibre n σ, L.le x y ↔ pinnacleMiddleLe x.1 y.1\n",
+    "state": "preparing",
+    "target_digest": "18dab21526d6d02a800a96bbe80878f71cd7ceaadccd0fabdbef15a8467902cd"
+  },
+  "target_id": "proposition"
+}

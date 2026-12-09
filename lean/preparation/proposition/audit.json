@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "peaks",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "The index equations require both neighboring positions. The two strict inequalities make the central value a peak.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "The peak test applies to every position of every permutation of Fin n.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "ordered-fibre",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "The definition filters List.finRange n in increasing position order and then maps each retained position to its permutation value. Equality of lists fixes the order.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "For each n and σ, the fibre contains exactly the permutations yielding σ.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "inversion-count",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "Inverse permutations give positions. The two tests pick exactly the inversion pairs whose larger value is v.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "For each value v, the filter ranges over every candidate value w.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "middle-order",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "The same value indexes both counts. The comparison uses the non-strict order on the counts in the direction in §6.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "The comparison must hold at every value coordinate.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "attainability",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "An element of the ordered pinnacle fibre witnesses attainability, including the empty word when it occurs.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "The antecedent is checked for every n and ordered word σ.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+      "clause": "lattice",
+      "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+      "definitions": "The carrier is the fibre subtype. The order equivalence binds both operations to the induced order, with joins and meets internal to the fibre.",
+      "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+      "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+      "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+      "quantifiers": "For each attainable pair (n, σ), a lattice structure may depend on that pair. Its order is checked on every pair of fibre elements.",
+      "scope_and_credit": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres. Jinting Liang and Bruce E. Sagan posed this question in arXiv:2408.02782v1, Question 8.7(a), p. 33 (2024). The fixed source, arXiv:2408.02782v2, gives it as Question 8.6(a), p. 35. Bouvel, Ferrari and Tenner define the middle order used here. Rusu and Tenner study admissible pinnacle orderings. The later TrureTuring certificate gives the counterexample family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b359ab0779962722c03426a50862754fe19e16ce88721a4f65d5b06966873fe",
+  "repository": "lean4human/L4H-20261209-023819-3A2F-LiangSaganOrderedPinnacleMiddleOrder",
+  "reviewer_operation": "site-review-54rRtvurQNwOdDEoRBhB4h67wWb6m4unceZy78mc9w0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question incorporates the §8.2 ordered fibre and the §6 middle order. The corresponding clauses account for the peak test, the ordered restriction, the inversion-top counts, the order direction, the nonempty convention and the distributive-lattice requirement. The source phrasing for all n and σ is made explicit on attainable words. On an empty carrier the usual algebraic lattice and distributivity laws are vacuous, and the concrete counterexample uses an attainable word. The paper leaves this question open in the cited version. TrureTuring subsequently refutes it with a pair lacking a common upper bound at every n ≥ 6.",
+  "source_digest": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695",
+  "target_id": "proposition"
+}

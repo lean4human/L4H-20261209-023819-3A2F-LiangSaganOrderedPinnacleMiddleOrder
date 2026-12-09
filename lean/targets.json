@@ -24,6 +24,30 @@
           "value": "全体排列的中间序同构于链的直积。本题考察固定峰值及其先后顺序之后，诱导序是否仍为分配格，从而为研究各纤维的大小提供格结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ordered word is included. At n = 0 the empty permutation attains it, and at every larger n the increasing permutation attains it. A word with no realizing permutation gives no lattice requirement.",
+        "correspondence": {
+          "conclusion": "The ordered pinnacle fibre admits a distributive lattice structure whose order coincides with the componentwise middle order on its elements.",
+          "correspondence": "The position and value labels in Fin n are shifted by one relative to [n]. The source fibre and the Lean subtype agree under this relabeling. The target equates the entire lattice order to the induced middle order.",
+          "definitions": "Use one-line permutations, their internal strict peak values in increasing position order, and the number of smaller values to the right of each value.",
+          "hypotheses": "A word is attainable when the fibre is nonempty. Distinctness and membership in [n] follow from being the ordered peak values of an actual permutation.",
+          "reviewer": "site-review-54rRtvurQNwOdDEoRBhB4h67wWb6m4unceZy78mc9w0",
+          "scope": "This is Question 8.6(a) on attainable ordered words. Question 8.6(b) asks for log-concavity of class sizes, and the TrureTuring dossier separately asks for a classification of lattice fibres.",
+          "source_statement": "Liang and Sagan, arXiv:2408.02782v2, §8.2, Question 8.6(a), p. 35. https://arxiv.org/pdf/2408.02782v2#page=35"
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Fintype.Card and Mathlib.Order.Lattice. The paper defines the inversion table in §6 and the ordered pinnacle fibre in §8.2.",
+        "domains": "All nonnegative n, all permutations of Fin n, and every attainable ordered pinnacle word consisting of values of Fin n.",
+        "evidence": {
+          "audit_sha256": "bdb42ea203c4f6ecfe79f42efb131ba82d242b4a7d74f03014a27ca46936130f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b359ab0779962722c03426a50862754fe19e16ce88721a4f65d5b06966873fe"
+        },
+        "nonvacuity": "The permutations 142635 and 514263 both attain the word (4,6) at n = 6. The frozen claim has a lattice requirement on that fibre.",
+        "preparer": "site-publication-2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
+        "reviewer": "site-review-54rRtvurQNwOdDEoRBhB4h67wWb6m4unceZy78mc9w0",
+        "source_sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695",
+        "target_digest": "18dab21526d6d02a800a96bbe80878f71cd7ceaadccd0fabdbef15a8467902cd"
+      },
       "source": {
         "authors": [
           "Jinting Liang",
@@ -35,7 +59,7 @@
         "revision": "2bfa4719a8cfaae73a4d11f0c6292e9e69e9f29f",
         "sha256": "61ab50c8384e11ce8b0c9b37a14cdcfaa72eb9463334a628d242ab059e417695"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18dab21526d6d02a800a96bbe80878f71cd7ceaadccd0fabdbef15a8467902cd"
     }
   }
